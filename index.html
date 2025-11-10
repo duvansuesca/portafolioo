@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio — Duván Suesca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('imagenes/fondo2.jpg') center/cover fixed no-repeat;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+      backdrop-filter: blur(3px);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #c59ff2;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #c59ff2;
+    }
+
+    
+    section {
+      padding: 6rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .section-content {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 30px;
+      padding: 4rem 2rem;
+      width: 100%;
+      max-width: 1000px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .section-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .section-content p {
+      color: #ccc;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    
+    #inicio h2 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    #inicio p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: #ddd;
+      font-size: 1.1rem;
+    }
+
+    
+    .proyectos-lista {
+      list-style: none;
+      padding: 0;
+    }
+
+    .proyectos-lista li {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      padding: 1.8rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .proyectos-lista li:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .proyectos-lista a {
+      color: #c59ff2;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s, visibility 0.3s;
+      z-index: 2000;
+    }
+
+    .lightbox.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    .lightbox::after {
+      content: "×";
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      color: #fff;
+      font-size: 2.8rem;
+      cursor: pointer;
+    }
+
+    
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+
+    
+    @media (max-width: 768px) {
+      nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+      #inicio h2 {
+        font-size: 2rem;
+      }
+      .section-content {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+#sobre-mi {
+  display: flex;
+  justify-content: center;
+  padding: 6rem 1rem;
+}
+
+.sobre-mi-container {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  max-width: 1100px;
+  width: 100%;
+  padding: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sobre-mi-texto {
+  flex: 1;
+  min-width: 300px;
+}
+
+.sobre-mi-texto h3 {
+  font-size: 1rem;
+  color: #ddd;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sobre-mi-texto h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.sobre-mi-texto p {
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  color: #f0f0f0;
+}
+
+.contacto h4 {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.contacto p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+
+.sobre-mi-info {
+  flex: 1;
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff16;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.herramientas, .proyectos-elaborados {
+  margin-bottom: 2rem;
+}
+
+.herramientas h4, .proyectos-elaborados h4 {
+  margin-bottom: 1rem;
+  color: #69696900;
+}
+
+.iconos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: 1rem;
+}
+
+.iconos img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: none; 
+}
+
+
+.proyectos-elaborados ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.proyectos-elaborados li {
+  margin-bottom: 0.5rem;
+  color: #f5f5f5;
+}
+
+   
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url('imagenes/fondo2.jpg') center/cover fixed no-repeat;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+      backdrop-filter: blur(3px);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+   
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #c59ff2;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #c59ff2;
+    }
+
+    
+    #inicio {
+      position: relative;
+      height: 100vh;
+      background: url('imagenes.mi-fotojpg') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    #inicio::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    #inicio .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    #inicio h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    #inicio p {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #ddd;
+    }
+
+    
+    section {
+      padding: 6rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .section-content {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 30px;
+      padding: 4rem 2rem;
+      width: 100%;
+      max-width: 1000px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .section-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .section-content p {
+      color: #ccc;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    
+    .proyectos-lista {
+      list-style: none;
+      padding: 0;
+    }
+
+    .proyectos-lista li {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      padding: 1.8rem;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .proyectos-lista li:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .proyectos-lista a {
+      color: #c59ff2;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s, visibility 0.3s;
+      z-index: 2000;
+    }
+
+    .lightbox.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    .lightbox::after {
+      content: "×";
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      color: #fff;
+      font-size: 2.8rem;
+      cursor: pointer;
+    }
+
+    
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+
+    
+    @media (max-width: 768px) {
+      #inicio h1 {
+        font-size: 2.5rem;
+      }
+      #inicio p {
+        font-size: 1.2rem;
+      }
+      nav ul {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1 class="brand">Duván Suesca</h1>
+      <nav>
+        <ul>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#disenos">Diseños</a></li>
+          <li><a href="#fotografias">Fotografías</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+   <section id="inicio">
+    <div class="hero-content">
+      <h1>PORTAFOLIO</h1>
+      <p>Duván Suesca — Productor Multimedia</p>
+    </div>
+  </section>
+
+
+  
+<section id="sobre-mi">
+  <div class="sobre-mi-container">
+    
+    <div class="sobre-mi-texto">
+      <h3>Sobre mí</h3>
+      <h2>HOLAA</h2>
+      <p>
+        Como productor multimedia, mi prioridad es desarrollar ideas frescas y funcionales que aporten valor.
+        Soy una persona creativa, dispuesta a experimentar con nuevas técnicas y estilos. 
+        Busco seguir aprendiendo para adaptarme a las tendencias y dejar una huella positiva en el diseño.
+      </p>
+
+      <div class="contacto">
+        <h4>Contacto</h4>
+        <p>📧 duvansuesca58@gmail.com</p>
+        <p>📞 3027690950</p>
+        <p>📍 Bogotá, Colombia</p>
+      </div>
+    </div>
+
+    
+    <div class="sobre-mi-info">
+      <div class="herramientas">
+        <h4>Herramientas de dominio</h4>
+        <div class="iconos">
+          <img src="iconos/ilustrator.png" alt="Illustrator">
+          <img src="iconos/photoshop.png" alt="Photoshop">
+          <img src="iconos/photoshop-lightroom.png" alt="Lightroom">
+          <img src="iconos/premiere-pro.png" alt="Premiere">
+          <img src="iconos/davinci.png" alt="Davinciresolve">
+          <img src="iconos/palette.png" alt="Canva">
+
+          
+        </div>
+      </div>
+
+      <div class="proyectos-elaborados">
+        <h4>Proyectos elaborados</h4>
+        <ul>
+          <li>✔ Diseño UI/UX</li>
+          <li>✔ Branding</li>
+          <li>✔ Social Media</li>
+          <li>✔ Diseño Editorial</li>
+          <li>✔ Ilustración Digital</li>
+          <li>✔ Fotografía</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+  <section id="proyectos">
+    <div class="section-content">
+      <h2>Proyectos</h2>
+      <p>Algunos de mis proyectos destacados personales y profesionales.</p>
+      <ul class="proyectos-lista">
+        <li>
+          <h3><a href="https://duvansuesca.github.io/instagramm/" target="_blank">INSTAGRAM</a></h3>
+          <p>Simulación del diseño de la red social con sus apartados interactivos.</p>
+        </li>
+        <li>
+          <h3><a href="https://duvansuesca.github.io/rasho-mcqueen/" target="_blank">VIDEOJUEGO</a></h3>
+          <p>Proyecto en desarrollo donde puedes conducir un auto por la ciudad.</p>
+        </li>
+        <li>
+          <h3><a href="https://duvansuesca.github.io/fichapersonaje/" target="_blank">PERSONAJE</a></h3>
+          <p>Web creada para mostrar la historia o representación de un personaje.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section id="disenos">
+    <div class="section-content">
+      <h2>Diseños</h2>
+      <p>Una selección de portadas musicales con estilos y conceptos únicos.</p>
+      <div class="gallery">
+        <div class="gallery-item"><img src="imagenes/portada cuadrada.png" alt="Portada 1"></div>
+        <div class="gallery-item"><img src="imagenes/2.jpg" alt="Portada 2"></div>
+        <div class="gallery-item"><img src="imagenes/portada tonigth.png" alt="Portada 3"></div>
+        <div class="gallery-item"><img src="imagenes/toda uan vida.png" alt="Portada 4"></div>
+        <div class="gallery-item"><img src="imagenes/portadas cuadradas canciones.jpg" alt="Portada 5"></div>
+        <div class="gallery-item"><img src="imagenes/no es facil.png" alt="Portada 6"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="fotografias">
+    <div class="section-content">
+      <h2>Fotografías</h2>
+      <p>Selección de retratos y composiciones visuales personales.</p>
+      <div class="gallery">
+        <div class="gallery-item"><img src="imagenes2/10.png" alt="Fotografía 1"></div>
+        <div class="gallery-item"><img src="imagenes2/11.png" alt="Fotografía 2"></div>
+        <div class="gallery-item"><img src="imagenes2/12.png" alt="Fotografía 3"></div>
+        <div class="gallery-item"><img src="imagenes2/13.png" alt="Fotografía 4"></div>
+        <div class="gallery-item"><img src="imagenes2/1.JPG" alt="Fotografía 5"></div>
+        <div class="gallery-item"><img src="imagenes2/bici.png" alt="Fotografía 6"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Imagen ampliada">
+  </div>
+
+  
+  <footer>
+    <p>© 2025 — Tú eres el creador de tu propia historia.</p>
+  </footer>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightbox.classList.add("active");
+        lightboxImg.src = img.src;
+      });
+    });
+    lightbox.addEventListener("click", e => {
+      if (e.target !== lightboxImg) {
+        lightbox.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>
